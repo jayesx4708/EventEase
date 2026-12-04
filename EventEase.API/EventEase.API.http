@@ -1,0 +1,70 @@
+
+@baseUrl = http://localhost:5120
+@participantEmail = participant1@example.com
+@participantPassword = YOUR_PARTICIPANT_PASSWORD
+@organiserEmail = organiser@eventease.com
+@organiserPassword = YOUR_ORGANISER_PASSWORD
+@participantToken = YOUR_PARTICIPANT_JWT
+@organiserToken = YOUR_ORGANISER_JWT
+
+### Register Participant
+POST {{baseUrl}}/api/auth/register
+Content-Type: application/json
+
+{
+  "fullName": "Test Participant",
+  "email": "{{participantEmail}}",
+  "password": "{{participantPassword}}"
+}
+
+### Login Participant
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "{{participantEmail}}",
+  "password": "{{participantPassword}}"
+}
+
+### Test JWT Authentication
+GET {{baseUrl}}/api/test/authenticated
+Authorization: Bearer {{participantToken}}
+
+### Test Participant Role
+GET {{baseUrl}}/api/test/participant
+Authorization: Bearer {{participantToken}}
+
+### Organiser Login
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "{{organiserEmail}}",
+  "password": "{{organiserPassword}}"
+}
+
+### Organiser Dashboard Summary
+GET {{baseUrl}}/api/dashboard/summary
+Authorization: Bearer {{organiserToken}}
+
+### Create Event
+POST {{baseUrl}}/api/events
+Content-Type: application/json
+Authorization: Bearer {{organiserToken}}
+
+{
+  "title": "Tech Innovation Summit 2027",
+  "description": "A student-focused summit covering technology, innovation, electronics and emerging trends.",
+  "category": "Technology",
+  "venue": "LNCT Campus, Bhopal",
+  "eventDate": "2027-01-15T10:00:00",
+  "capacity": 100
+}
+
+### Publish Event
+PATCH {{baseUrl}}/api/events/1/publish
+Authorization: Bearer {{organiserToken}}
+
+### Participant Booking History
+GET {{baseUrl}}/api/bookings/my-bookings
+Authorization: Bearer {{participantToken}}

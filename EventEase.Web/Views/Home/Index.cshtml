@@ -1,0 +1,138 @@
+﻿
+@{
+    ViewData["Title"] = "Home";
+}
+
+<section class="hero-section">
+    <div class="container py-5">
+        <div class="row align-items-center min-vh-75">
+            <div class="col-lg-7">
+                <span class="badge bg-info text-dark px-3 py-2 mb-3">
+                    YOUR EVENTS, SIMPLIFIED
+                </span>
+
+                <h1 class="display-3 fw-bold text-white mb-4">
+                    Discover Events.<br />
+                    Create Memories.
+                </h1>
+
+                <p class="lead text-light mb-4">
+                    EventEase brings event organisers and participants
+                    together through one simple and powerful platform.
+                </p>
+
+                <a href="#featured-events"
+                   class="btn btn-info btn-lg px-4 me-2">
+                    Explore Events
+                </a>
+
+                <a asp-controller="Account" asp-action="Register"
+                   class="btn btn-outline-light btn-lg px-4">
+                    Get Started
+                </a>
+            </div>
+
+            <div class="col-lg-5 mt-5 mt-lg-0">
+                <div class="hero-card p-4 rounded-4 shadow-lg">
+                    <div class="text-info fs-1 mb-3">✦</div>
+                    <h3 class="fw-bold text-white">
+                        Everything in One Place
+                    </h3>
+                    <p class="text-light mb-0">
+                        Discover upcoming events, reserve your seat
+                        and manage registrations effortlessly.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="featured-events" class="py-5">
+    <div class="container">
+        <div class="text-center mb-5">
+            <span class="text-primary fw-semibold">DISCOVER</span>
+            <h2 class="fw-bold mt-2">Explore Events</h2>
+            <p class="text-secondary">
+                Find experiences that inspire you.
+            </p>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="card event-card h-100 border-0 shadow-sm">
+                    <div class="event-placeholder bg-primary-subtle">
+                        <span>💻</span>
+                    </div>
+                    <div class="card-body p-4">
+                        <span class="badge bg-primary-subtle text-primary">
+                            Technology
+                        </span>
+                        <h5 class="fw-bold mt-3">Tech Innovation Summit 2027</h5>
+                        <p class="text-secondary">
+                            Explore technology, innovation and emerging trends.
+                        </p>
+                        <p class="small text-secondary mb-0">
+                            📍 LNCT Campus, Bhopal
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card event-card h-100 border-0 shadow-sm">
+                    <div class="event-placeholder bg-success-subtle">
+                        <span>🎓</span>
+                    </div>
+                    <div class="card-body p-4">
+                        <span class="badge bg-success-subtle text-success">
+                            Education
+                        </span>
+                        <h5 class="fw-bold mt-3">Student Learning Conference</h5>
+                        <p class="text-secondary">
+                            Connect with students and discover new ideas.
+                        </p>
+                        <p class="small text-secondary mb-0">
+                            📍 Event venue to be announced
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card event-card h-100 border-0 shadow-sm">
+                    <div class="event-placeholder bg-warning-subtle">
+                        <span>🚀</span>
+                    </div>
+                    <div class="card-body p-4">
+                        <span class="badge bg-warning-subtle text-dark">
+                            Innovation
+                        </span>
+                        <h5 class="fw-bold mt-3">Startup & Innovation Meetup</h5>
+                        <p class="text-secondary">
+                            Discover entrepreneurship and creative thinking.
+                        </p>
+                        <p class="small text-secondary mb-0">
+                            📍 Event venue to be announced
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="cta-section py-5">
+    <div class="container text-center">
+        <h2 class="fw-bold text-white">
+            Ready to Experience EventEase?
+        </h2>
+        <p class="text-light mt-3">
+            Join our community and never miss an exciting event.
+        </p>
+        <a asp-controller="Account" asp-action="Register"
+           class="btn btn-light btn-lg mt-3">
+            Create Your Account
+        </a>
+    </div>
+</section>

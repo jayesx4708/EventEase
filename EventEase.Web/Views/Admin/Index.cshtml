@@ -1,0 +1,203 @@
+
+@model EventEase.Web.Controllers.DashboardSummary
+
+@{
+    ViewData["Title"] = "Super Admin Dashboard";
+}
+
+<div class="container py-5">
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show">
+            @TempData["Success"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show">
+            @TempData["Error"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    @if (ViewBag.Error != null)
+    {
+        <div class="alert alert-danger">@ViewBag.Error</div>
+    }
+
+    <div class="mb-5">
+        <span class="badge bg-danger">SUPER ADMIN PANEL</span>
+        <h1 class="fw-bold mt-3">Platform Overview</h1>
+        <p class="text-secondary">
+            Monitor all events, registrations and platform activity.
+        </p>
+    </div>
+
+    <div class="row g-4 mb-5">
+        <div class="col-md-3">
+            <div class="card border-0 shadow-sm rounded-4 h-100">
+                <div class="card-body p-4">
+                    <p class="text-secondary">Total Events</p>
+                    <h2 class="fw-bold">@Model?.TotalEvents</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card border-0 shadow-sm rounded-4 h-100">
+                <div class="card-body p-4">
+                    <p class="text-secondary">Published Events</p>
+                    <h2 class="fw-bold text-success">@Model?.PublishedEvents</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card border-0 shadow-sm rounded-4 h-100">
+                <div class="card-body p-4">
+                    <p class="text-secondary">Total Bookings</p>
+                    <h2 class="fw-bold text-primary">@Model?.TotalBookings</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card border-0 shadow-sm rounded-4 h-100">
+                <div class="card-body p-4">
+                    <p class="text-secondary">Available Seats</p>
+                    <h2 class="fw-bold text-info">@Model?.AvailableSeats</h2>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4 mb-5">
+        <div class="col-md-6">
+            <div class="card border-0 shadow-sm rounded-4">
+                <div class="card-body p-4">
+                    <h5 class="fw-bold">Confirmed Registrations</h5>
+                    <h2 class="text-success">@Model?.ConfirmedBookings</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card border-0 shadow-sm rounded-4">
+                <div class="card-body p-4">
+                    <h5 class="fw-bold">Cancelled Registrations</h5>
+                    <h2 class="text-danger">@Model?.CancelledBookings</h2>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card border-0 shadow-sm rounded-4">
+        <div class="card-body p-4">
+
+            <h4 class="fw-bold mb-4">All Platform Events</h4>
+
+            @if (Model?.EventStatistics != null &&
+                 Model.EventStatistics.Any())
+            {
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Event</th>
+                                <th>Date</th>
+                                <th>Capacity</th>
+                                <th>Available</th>
+                                <th>Confirmed</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            @foreach (var item in Model.EventStatistics)
+                            {
+                                <tr>
+                                    <td>@item.Id</td>
+                                    <td class="fw-semibold">@item.Title</td>
+                                    <td>@item.EventDate.ToString("dd MMM yyyy")</td>
+                                    <td>@item.Capacity</td>
+                                    <td>@item.AvailableSeats</td>
+                                    <td>@item.ConfirmedRegistrations</td>
+
+                                    <td>
+                                        @if (item.IsPublished)
+                                        {
+                                            <span class="badge bg-success">Published</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-secondary">Draft</span>
+                                        }
+                                    </td>
+
+                                    <td>
+                                        <div class="d-flex gap-2 flex-wrap">
+
+                                            <a asp-action="Edit"
+                                               asp-route-id="@item.Id"
+                                               class="btn btn-sm btn-outline-primary">
+                                                Edit
+                                            </a>
+
+                                            <form asp-action="Publish"
+                                                  method="post">
+                                                @Html.AntiForgeryToken()
+                                                <input type="hidden"
+                                                       name="id"
+                                                       value="@item.Id" />
+
+                                                @if (item.IsPublished)
+                                                {
+                                                    <button type="submit"
+                                                            class="btn btn-sm btn-outline-warning">
+                                                        Unpublish
+                                                    </button>
+                                                }
+                                                else
+                                                {
+                                                    <button type="submit"
+                                                            class="btn btn-sm btn-outline-success">
+                                                        Publish
+                                                    </button>
+                                                }
+                                            </form>
+
+                                            <form asp-action="Delete"
+                                                  method="post"
+                                                  onsubmit="return confirm('Are you sure you want to delete this event?');">
+                                                @Html.AntiForgeryToken()
+                                                <input type="hidden"
+                                                       name="id"
+                                                       value="@item.Id" />
+
+                                                <button type="submit"
+                                                        class="btn btn-sm btn-outline-danger">
+                                                    Delete
+                                                </button>
+                                            </form>
+
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+            else
+            {
+                <p class="text-secondary">No events found.</p>
+            }
+        </div>
+    </div>
+
+</div>

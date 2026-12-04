@@ -1,0 +1,113 @@
+
+@model EventEase.Web.Models.EventViewModel
+
+@{
+    ViewData["Title"] = "Create Event";
+}
+
+<div class="container py-5">
+
+    <div class="mb-4">
+        <span class="badge bg-info text-dark">ORGANISER PORTAL</span>
+        <h1 class="fw-bold mt-3">Create New Event</h1>
+        <p class="text-secondary">Fill in the details to create your event.</p>
+    </div>
+
+    <div class="card border-0 shadow-sm rounded-4">
+        <div class="card-body p-4 p-md-5">
+
+            <form asp-action="Create" method="post">
+                @Html.AntiForgeryToken()
+
+                <div asp-validation-summary="All"
+                     class="text-danger mb-3"></div>
+
+                <div class="mb-3">
+                    <label asp-for="Title" class="form-label fw-semibold">
+                        Event Title
+                    </label>
+                    <input asp-for="Title" class="form-control"
+                           placeholder="Enter event title" />
+                    <span asp-validation-for="Title" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Description" class="form-label fw-semibold">
+                        Description
+                    </label>
+                    <textarea asp-for="Description" class="form-control"
+                              rows="4"
+                              placeholder="Describe your event"></textarea>
+                    <span asp-validation-for="Description" class="text-danger"></span>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Category" class="form-label fw-semibold">
+                            Category
+                        </label>
+                        <select asp-for="Category" class="form-select">
+                            <option value="">Select Category</option>
+                            <option>Technology</option>
+                            <option>Education</option>
+                            <option>Business</option>
+                            <option>Workshop</option>
+                            <option>Entertainment</option>
+                            <option>Sports</option>
+                            <option>Other</option>
+                        </select>
+                        <span asp-validation-for="Category" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Venue" class="form-label fw-semibold">
+                            Venue
+                        </label>
+                        <input asp-for="Venue" class="form-control"
+                               placeholder="Enter event venue" />
+                        <span asp-validation-for="Venue" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="EventDate" class="form-label fw-semibold">
+                            Event Date and Time
+                        </label>
+                        <input asp-for="EventDate"
+                               type="datetime-local"
+                               asp-format="{0:yyyy-MM-ddTHH:mm}"
+                               class="form-control" />
+                        <span asp-validation-for="EventDate" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Capacity" class="form-label fw-semibold">
+                            Total Seats
+                        </label>
+                        <input asp-for="Capacity" type="number"
+                               min="1" class="form-control"
+                               placeholder="Enter capacity" />
+                        <span asp-validation-for="Capacity" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <div class="mt-4 d-flex gap-2">
+                    <button type="submit" class="btn btn-info px-4">
+                        Create Event
+                    </button>
+
+                    <a asp-action="Index"
+                       class="btn btn-outline-secondary">
+                        Cancel
+                    </a>
+                </div>
+
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

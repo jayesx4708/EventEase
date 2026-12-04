@@ -1,0 +1,169 @@
+
+@model List<EventEase.Web.Models.ParticipantEventViewModel>
+
+@{
+    ViewData["Title"] = "Explore Events";
+}
+
+<div class="container py-5">
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show rounded-3" role="alert">
+        <strong>Success!</strong> @TempData["Success"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger alert-dismissible fade show rounded-3" role="alert">
+        <strong>Error!</strong> @TempData["Error"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+    <!-- Dashboard Header -->
+    <div class="mb-5">
+        <span class="badge bg-info text-dark">PARTICIPANT PORTAL</span>
+
+        <h1 class="fw-bold mt-3">
+            Welcome, @User.Identity?.Name!
+        </h1>
+
+        <p class="text-secondary">
+            Discover exciting events and reserve your seats.
+        </p>
+    </div>
+
+    <!-- Profile Information -->
+    <div class="card border-0 shadow-sm rounded-4 mb-5">
+        <div class="card-body p-4">
+            <h5 class="fw-bold">My Profile</h5>
+            <p class="text-secondary mb-0">
+                @User.FindFirst(System.Security.Claims.ClaimTypes.Email)?.Value
+            </p>
+        </div>
+    </div>
+
+    <div class="mb-4">
+    <a asp-controller="Participant"
+       asp-action="MyBookings"
+       class="btn btn-outline-primary">
+        📋 My Bookings
+    </a>
+    </div>
+    <!-- Events Section -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="fw-bold">Upcoming Events</h2>
+            <p class="text-secondary mb-0">
+                Explore events published on EventEase.
+            </p>
+        </div>
+
+        <span class="badge bg-primary">
+            @Model.Count Events
+        </span>
+    </div>
+
+    @if (!string.IsNullOrEmpty(ViewBag.Error as string))
+    {
+        <div class="alert alert-danger">
+            @ViewBag.Error
+        </div>
+    }
+
+    @if (Model.Count == 0)
+    {
+        <div class="alert alert-info rounded-4 p-4">
+            <h5 class="fw-bold">No events available</h5>
+            <p class="mb-0">
+                There are currently no published events.
+                Please check again later.
+            </p>
+        </div>
+    }
+    else
+    {
+        <div class="row g-4">
+
+            @foreach (var item in Model)
+            {
+                <div class="col-md-6 col-lg-4">
+                    <div class="card border-0 shadow-sm rounded-4 h-100 event-card">
+
+                        <div class="card-body p-4 d-flex flex-column">
+
+                            <span class="badge bg-info text-dark align-self-start mb-3">
+                                @item.Category
+                            </span>
+
+                            <h4 class="fw-bold">
+                                @item.Title
+                            </h4>
+
+                            <p class="text-secondary">
+                                @item.Description
+                            </p>
+
+                            <hr />
+
+                            <p class="mb-2">
+                                <strong>📅 Date:</strong>
+                                @item.EventDate.ToString("dd MMM yyyy, hh:mm tt")
+                            </p>
+
+                            <p class="mb-2">
+                                <strong>📍 Venue:</strong>
+                                @item.Venue
+                            </p>
+
+                            <p class="mb-3">
+                                <strong>🎫 Available Seats:</strong>
+                                @item.AvailableSeats / @item.Capacity
+                            </p>
+
+                            <div class="mt-auto">
+                                @if (item.AvailableSeats > 0)
+                                {
+                                    <form asp-controller="Participant"
+                                      asp-action="Book"
+                                      method="post">
+
+                                       @Html.AntiForgeryToken()
+
+                                        <input type="hidden" name="eventId" value="@item.Id" />
+
+                                        <button type="submit" class="btn btn-info w-100">
+                                        Register Now
+                                          </button>
+                                    </form>
+                                }
+                                else
+                                {
+                                    <button class="btn btn-secondary w-100" disabled>
+                                        Fully Booked
+                                    </button>
+                                }
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            }
+
+        </div>
+    }
+
+    <!-- Logout -->
+    <div class="mt-5">
+        <form asp-controller="Account"
+              asp-action="Logout"
+              method="post">
+            <button type="submit" class="btn btn-outline-danger">
+                Logout
+            </button>
+        </form>
+    </div>
+
+</div>

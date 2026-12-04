@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="EventEase.API/EventEase.API.csproj" />
+  <Project Path="EventEase.Web/EventEase.Web.csproj" />
+</Solution>

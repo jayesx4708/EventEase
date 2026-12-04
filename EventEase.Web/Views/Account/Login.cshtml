@@ -1,0 +1,86 @@
+
+@model EventEase.Web.Models.LoginViewModel
+
+@{
+    ViewData["Title"] = "Login";
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center align-items-center">
+        <div class="col-md-6 col-lg-5">
+
+            <div class="card border-0 shadow-lg rounded-4">
+                <div class="card-body p-5">
+
+                    <div class="text-center mb-4">
+                        <h2 class="fw-bold">
+                            <span class="text-info">Event</span>Ease
+                        </h2>
+                        <h4 class="fw-bold mt-3">Welcome Back!</h4>
+                        <p class="text-secondary">
+                            Login to continue to your account.
+                        </p>
+                    </div>
+
+                    @if (TempData["Success"] != null)
+                    {
+                        <div class="alert alert-success">
+                            @TempData["Success"]
+                        </div>
+                    }
+
+                    <div asp-validation-summary="ModelOnly"
+                         class="text-danger mb-3"></div>
+
+                    <form asp-action="Login" method="post">
+
+                        <div class="mb-3">
+                            <label asp-for="Email" class="form-label fw-semibold">
+                                Email Address
+                            </label>
+                            <input asp-for="Email"
+                                   class="form-control form-control-lg"
+                                   placeholder="Enter your email" />
+                            <span asp-validation-for="Email"
+                                  class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-4">
+                            <label asp-for="Password" class="form-label fw-semibold">
+                                Password
+                            </label>
+                            <input asp-for="Password"
+                                   class="form-control form-control-lg"
+                                   placeholder="Enter your password" />
+                            <span asp-validation-for="Password"
+                                  class="text-danger"></span>
+                        </div>
+
+                        <button type="submit"
+                                class="btn btn-info btn-lg w-100 fw-semibold">
+                            Login
+                        </button>
+
+                    </form>
+
+                    <div class="text-center mt-4">
+                        <span class="text-secondary">
+                            Don't have an account?
+                        </span>
+                        <a asp-controller="Account"
+                           asp-action="Register"
+                           class="text-primary fw-semibold text-decoration-none">
+                            Register
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
