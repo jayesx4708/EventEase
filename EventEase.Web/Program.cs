@@ -9,7 +9,10 @@ builder.Services.AddControllersWithViews();
 // Connect EventEase MVC to EventEase API
 builder.Services.AddHttpClient("EventEaseAPI", client =>
 {
-    client.BaseAddress = new Uri("http://localhost:5120/");
+    var apiBaseUrl = builder.Configuration["ApiSettings:BaseUrl"]
+                     ?? "http://localhost:5120/";
+
+    client.BaseAddress = new Uri(apiBaseUrl);
 });
 
 // Cookie authentication
